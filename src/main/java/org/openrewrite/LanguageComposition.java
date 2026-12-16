@@ -113,7 +113,7 @@ public class LanguageComposition extends ScanningRecipe<LanguageComposition.Accu
                     // Classification itself failed, e.g. a NoClassDefFoundError when a language module is not on
                     // the classpath. Record the file as "Error" so it still appears in the reports, then rethrow
                     // so the failure also surfaces in the Error data table.
-                    Counts errorCounts = acc.getFolderToLanguageToCounts()
+                    Counts errorCounts = acc.folderToLanguageToCounts
                             .computeIfAbsent(folderPath, k -> new HashMap<>())
                             .computeIfAbsent("Error", k -> new Counts());
                     errorCounts.fileCount++;
@@ -137,7 +137,7 @@ public class LanguageComposition extends ScanningRecipe<LanguageComposition.Accu
                 int linesOfText = OTHER.equals(language) ? 0 : safeLineCount(s, ctx, () -> LineCounter.count(s));
                 int languageLineCount = OTHER.equals(language) ? 0 : safeLineCount(s, ctx, () -> codeLineCount(s, language, linesOfText));
 
-                Counts counts = acc.getFolderToLanguageToCounts()
+                Counts counts = acc.folderToLanguageToCounts
                         .computeIfAbsent(folderPath, k -> new HashMap<>())
                         .computeIfAbsent(language, k -> new Counts());
                 counts.fileCount++;
@@ -263,7 +263,7 @@ public class LanguageComposition extends ScanningRecipe<LanguageComposition.Accu
     @Override
     public Collection<? extends SourceFile> generate(Accumulator acc, ExecutionContext ctx) {
         Map<String, Counts> languageToCount = new HashMap<>();
-        for (Map.Entry<String, Map<String, Counts>> entry : acc.getFolderToLanguageToCounts().entrySet()) {
+        for (Map.Entry<String, Map<String, Counts>> entry : acc.folderToLanguageToCounts.entrySet()) {
             for (Map.Entry<String, Counts> languageEntry : entry.getValue().entrySet()) {
                 perFolderReport.insertRow(ctx, new LanguageCompositionPerFolder.Row(entry.getKey(),
                         languageEntry.getKey(), languageEntry.getValue().fileCount, languageEntry.getValue().lineCount));
