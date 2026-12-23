@@ -101,7 +101,7 @@ class LanguageCompositionTest implements RewriteTest {
             java(
               """
                 package com.whatever;
-                
+
                 class A {
                     void foo() {
                     }
@@ -113,14 +113,14 @@ class LanguageCompositionTest implements RewriteTest {
             """
               hello
               world
-              
+
               """
           ),
           text(
             """
               hello
               world
-              
+
               """
           )
         );
@@ -248,7 +248,7 @@ class LanguageCompositionTest implements RewriteTest {
           java(
             """
               package com.whatever;
-              
+
               class A {
                   void foo() {
                   }
