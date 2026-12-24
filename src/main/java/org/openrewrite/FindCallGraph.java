@@ -50,8 +50,8 @@ public class FindCallGraph extends Recipe {
 
     @Option(displayName = "Include standard library",
             description = "When enabled calls to methods in packages beginning with \"java\", \"groovy\", and \"kotlin\" " +
-                          "will be included in the report. " +
-                          "By default these are omitted.",
+                    "will be included in the report. " +
+                    "By default these are omitted.",
             required = false)
     boolean includeStdLib;
 
@@ -314,7 +314,7 @@ public class FindCallGraph extends Recipe {
             }
 
             private CallGraph.Row referenceRow(String sourceSet, String fromClass, String fromName,
-                                               String fromArgs, CallGraph.ResourceType fromType, String toClass) {
+                    String fromArgs, CallGraph.ResourceType fromType, String toClass) {
                 return new CallGraph.Row(
                         sourceSet,
                         fromClass,
@@ -370,7 +370,7 @@ public class FindCallGraph extends Recipe {
                     }
                     boolean isInStaticInitializer = inStaticInitializer();
                     if ((isInStaticInitializer && scope.computeMessageIfAbsent("METHODS_CALLED_IN_STATIC_INITIALIZATION", k -> new HashSet<>()).add(method)) ||
-                        (!isInStaticInitializer && scope.computeMessageIfAbsent("METHODS_CALLED_IN_INSTANCE_INITIALIZATION", k -> new HashSet<>()).add(method))) {
+                            (!isInStaticInitializer && scope.computeMessageIfAbsent("METHODS_CALLED_IN_INSTANCE_INITIALIZATION", k -> new HashSet<>()).add(method))) {
                         callGraph.insertRow(ctx, row(sourceSet, scopeType.getFullyQualifiedName(), method));
                     }
                 } else if (scope.getValue() instanceof J.MethodDeclaration) {

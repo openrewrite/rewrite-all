@@ -80,7 +80,7 @@ public class FindDuplicateSourceFiles extends ScanningRecipe<Map<Path, List<Stri
             public Tree visit(@Nullable Tree tree, ExecutionContext ctx) {
                 assert tree instanceof SourceFile;
                 SourceFile s = (SourceFile) tree;
-                if(acc.containsKey(s.getSourcePath()) && acc.get(s.getSourcePath()).size() > 1) {
+                if (acc.containsKey(s.getSourcePath()) && acc.get(s.getSourcePath()).size() > 1) {
                     s = SearchResult.found(s);
                 }
                 return s;

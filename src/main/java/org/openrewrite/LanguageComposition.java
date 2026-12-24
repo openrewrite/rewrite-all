@@ -219,7 +219,7 @@ public class LanguageComposition extends ScanningRecipe<LanguageComposition.Accu
     private static int codeLineCount(SourceFile s, String language, int genericLineCount) {
         switch (language) {
             case "Kotlin":
-                // Don't have a kotlin-specific counter yet and Java count should be very close
+            // Don't have a kotlin-specific counter yet and Java count should be very close
             case "Java":
                 return CountLinesVisitor.countLines(s);
             case "Groovy":

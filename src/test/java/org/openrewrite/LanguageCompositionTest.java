@@ -57,233 +57,233 @@ class LanguageCompositionTest implements RewriteTest {
     @Test
     void javaAndPlainText() {
         rewriteRun(
-          spec -> {
-              spec.dataTable(LanguageCompositionPerRepository.Row.class, table -> {
-                  assertThat(table).hasSize(2);
-                  var hasJava = false;
-                  var hasPlainText = false;
-                  for (LanguageCompositionPerRepository.Row row : table) {
-                      if ("Java".equals(row.getLanguage())) {
-                          assertThat(row.getFileCount()).isOne();
-                          hasJava = true;
-                      } else if ("Plain text".equals(row.getLanguage())) {
-                          assertThat(row.getFileCount()).isEqualTo(2);
-                          hasPlainText = true;
-                      }
-                  }
-                  assertThat(hasJava).isTrue();
-                  assertThat(hasPlainText).isTrue();
-              });
-              spec.dataTable(LanguageCompositionPerFile.Row.class, table -> {
-                  assertThat(table).hasSize(3);
-                  var hasJava = false;
-                  var hasPlainText = false;
-                  for (LanguageCompositionPerFile.Row row : table) {
-                      if ("Java".equals(row.getLanguage())) {
-                          hasJava = true;
-                      } else if ("Plain text".equals(row.getLanguage())) {
-                          hasPlainText = true;
-                      }
-                  }
-                  assertThat(hasJava).isTrue();
-                  assertThat(hasPlainText).isTrue();
-              });
-              spec.dataTable(LanguageCompositionPerFolder.Row.class, table ->
-                  assertThat(table)
-                          .hasSize(2)
-                          .contains(
-                    new LanguageCompositionPerFolder.Row(separatorsToSystem("src/java/main/com/whatever"), "Java", 1, 3),
-                    new LanguageCompositionPerFolder.Row("", "Plain text", 2, 4)
-                  ));
-          },
-          dir("src/java/main",
-            //language=java
-            java(
-              """
-                package com.whatever;
+                spec -> {
+                    spec.dataTable(LanguageCompositionPerRepository.Row.class, table -> {
+                        assertThat(table).hasSize(2);
+                        var hasJava = false;
+                        var hasPlainText = false;
+                        for (LanguageCompositionPerRepository.Row row : table) {
+                            if ("Java".equals(row.getLanguage())) {
+                                assertThat(row.getFileCount()).isOne();
+                                hasJava = true;
+                            } else if ("Plain text".equals(row.getLanguage())) {
+                                assertThat(row.getFileCount()).isEqualTo(2);
+                                hasPlainText = true;
+                            }
+                        }
+                        assertThat(hasJava).isTrue();
+                        assertThat(hasPlainText).isTrue();
+                    });
+                    spec.dataTable(LanguageCompositionPerFile.Row.class, table -> {
+                        assertThat(table).hasSize(3);
+                        var hasJava = false;
+                        var hasPlainText = false;
+                        for (LanguageCompositionPerFile.Row row : table) {
+                            if ("Java".equals(row.getLanguage())) {
+                                hasJava = true;
+                            } else if ("Plain text".equals(row.getLanguage())) {
+                                hasPlainText = true;
+                            }
+                        }
+                        assertThat(hasJava).isTrue();
+                        assertThat(hasPlainText).isTrue();
+                    });
+                    spec.dataTable(LanguageCompositionPerFolder.Row.class, table ->
+                            assertThat(table)
+                                    .hasSize(2)
+                                    .contains(
+                                            new LanguageCompositionPerFolder.Row(separatorsToSystem("src/java/main/com/whatever"), "Java", 1, 3),
+                                            new LanguageCompositionPerFolder.Row("", "Plain text", 2, 4)
+                                    ));
+                },
+                dir("src/java/main",
+                        //language=java
+                        java(
+                                """
+                                        package com.whatever;
 
-                class A {
-                    void foo() {
-                    }
-                }
-                """
-            )
-            ),
-          text(
-            """
-              hello
-              world
+                                        class A {
+                                            void foo() {
+                                            }
+                                        }
+                                        """
+                        )
+                ),
+                text(
+                        """
+                                hello
+                                world
 
-              """
-          ),
-          text(
-            """
-              hello
-              world
+                                """
+                ),
+                text(
+                        """
+                                hello
+                                world
 
-              """
-          )
+                                """
+                )
         );
     }
 
     @Test
     void javascriptAndTypescript() {
         rewriteRun(
-          spec -> {
-              spec.dataTable(LanguageCompositionPerRepository.Row.class, table -> {
-                  assertThat(table).hasSize(2);
-                  var hasJavaScript = false;
-                  var hasTypescript = false;
-                  for (LanguageCompositionPerRepository.Row row : table) {
-                      if ("JavaScript".equals(row.getLanguage())) {
-                          assertThat(row.getFileCount()).isEqualTo(3);
-                          hasJavaScript = true;
-                      } else if ("Typescript".equals(row.getLanguage())) {
-                          assertThat(row.getFileCount()).isEqualTo(2);
-                          hasTypescript = true;
-                      }
-                  }
-                  assertThat(hasJavaScript).isTrue();
-                  assertThat(hasTypescript).isTrue();
-              });
-              spec.dataTable(LanguageCompositionPerFile.Row.class, table -> {
-                  assertThat(table).hasSize(5);
-                  var hasJavaScript = false;
-                  var hasTypescript = false;
-                  for (LanguageCompositionPerFile.Row row : table) {
-                      if ("JavaScript".equals(row.getLanguage())) {
-                          hasJavaScript = true;
-                      } else if ("Typescript".equals(row.getLanguage())) {
-                          hasTypescript = true;
-                      }
-                  }
-                  assertThat(hasJavaScript).isTrue();
-                  assertThat(hasTypescript).isTrue();
-              });
-              spec.dataTable(LanguageCompositionPerFolder.Row.class, table ->
-                  assertThat(table)
-                    .hasSize(2)
-                    .contains(
-                      new LanguageCompositionPerFolder.Row(separatorsToSystem("src/javascript"), "JavaScript", 3, 15),
-                      new LanguageCompositionPerFolder.Row(separatorsToSystem("src/typescript"), "Typescript", 2, 14)
-                    ));
-          },
-          dir("src/javascript",
-            javascript(
-              //language=javascript
-              """
-                console.log("Hello, world!");
-                """,
-              sourceSpecs -> sourceSpecs.path("example.js")
-            ),
-            jsx(
-              //language=jsx
-              """
-                import React from 'react';
+                spec -> {
+                    spec.dataTable(LanguageCompositionPerRepository.Row.class, table -> {
+                        assertThat(table).hasSize(2);
+                        var hasJavaScript = false;
+                        var hasTypescript = false;
+                        for (LanguageCompositionPerRepository.Row row : table) {
+                            if ("JavaScript".equals(row.getLanguage())) {
+                                assertThat(row.getFileCount()).isEqualTo(3);
+                                hasJavaScript = true;
+                            } else if ("Typescript".equals(row.getLanguage())) {
+                                assertThat(row.getFileCount()).isEqualTo(2);
+                                hasTypescript = true;
+                            }
+                        }
+                        assertThat(hasJavaScript).isTrue();
+                        assertThat(hasTypescript).isTrue();
+                    });
+                    spec.dataTable(LanguageCompositionPerFile.Row.class, table -> {
+                        assertThat(table).hasSize(5);
+                        var hasJavaScript = false;
+                        var hasTypescript = false;
+                        for (LanguageCompositionPerFile.Row row : table) {
+                            if ("JavaScript".equals(row.getLanguage())) {
+                                hasJavaScript = true;
+                            } else if ("Typescript".equals(row.getLanguage())) {
+                                hasTypescript = true;
+                            }
+                        }
+                        assertThat(hasJavaScript).isTrue();
+                        assertThat(hasTypescript).isTrue();
+                    });
+                    spec.dataTable(LanguageCompositionPerFolder.Row.class, table ->
+                            assertThat(table)
+                                    .hasSize(2)
+                                    .contains(
+                                            new LanguageCompositionPerFolder.Row(separatorsToSystem("src/javascript"), "JavaScript", 3, 15),
+                                            new LanguageCompositionPerFolder.Row(separatorsToSystem("src/typescript"), "Typescript", 2, 14)
+                                    ));
+                },
+                dir("src/javascript",
+                        javascript(
+                                //language=javascript
+                                """
+                                        console.log("Hello, world!");
+                                        """,
+                                sourceSpecs -> sourceSpecs.path("example.js")
+                        ),
+                        jsx(
+                                //language=jsx
+                                """
+                                        import React from 'react';
 
-                // A minimal functional component
-                const App = () => {
-                    return (
-                      <div>
-                        <h1>Hello, World!</h1>
-                        <p>This is a minimal JSX example.</p>
-                      </div>
-                    );
-                };
+                                        // A minimal functional component
+                                        const App = () => {
+                                            return (
+                                              <div>
+                                                <h1>Hello, World!</h1>
+                                                <p>This is a minimal JSX example.</p>
+                                              </div>
+                                            );
+                                        };
 
-                export default App;
-                """,
-              sourceSpecs -> sourceSpecs.path("example.jsx")
-            ),
-            javascript(
-              //language=javascript
-              """
-                console.log("Hello, world!");
-                """,
-              sourceSpecs -> sourceSpecs.path("example.mjs")
-            )
-          ),
-          dir("src/typescript",
-            typescript(
-              //language=typescript
-              """
-                console.log("Hello, world!");
-                """,
-              sourceSpecs -> sourceSpecs.path("example.ts")
-            ),
-            tsx(
-              //language=tsx
-              """
-                import React from 'react';
+                                        export default App;
+                                        """,
+                                sourceSpecs -> sourceSpecs.path("example.jsx")
+                        ),
+                        javascript(
+                                //language=javascript
+                                """
+                                        console.log("Hello, world!");
+                                        """,
+                                sourceSpecs -> sourceSpecs.path("example.mjs")
+                        )
+                ),
+                dir("src/typescript",
+                        typescript(
+                                //language=typescript
+                                """
+                                        console.log("Hello, world!");
+                                        """,
+                                sourceSpecs -> sourceSpecs.path("example.ts")
+                        ),
+                        tsx(
+                                //language=tsx
+                                """
+                                        import React from 'react';
 
-                // A minimal functional component
-                const App = () => {
-                    return (
-                      <div>
-                        <h1>Hello, World!</h1>
-                        <p>This is a minimal JSX example.</p>
-                      </div>
-                    );
-                };
+                                        // A minimal functional component
+                                        const App = () => {
+                                            return (
+                                              <div>
+                                                <h1>Hello, World!</h1>
+                                                <p>This is a minimal JSX example.</p>
+                                              </div>
+                                            );
+                                        };
 
-                export default App;
-                """,
-              sourceSpecs -> sourceSpecs.path("example.tsx")
-            )
-          )
+                                        export default App;
+                                        """,
+                                sourceSpecs -> sourceSpecs.path("example.tsx")
+                        )
+                )
         );
     }
 
     @Test
     void hasParseFailures() {
         rewriteRun(
-          spec -> {
-              spec.allSources(s -> s.markers(new ParseExceptionResult(Tree.randomId(), "all", "test", "Parsing failed.", null)));
-              spec.dataTable(LanguageCompositionPerFile.Row.class, table -> {
-                  assertThat(table).hasSize(1);
-                  assertThat(table.getFirst().getHasParseFailures()).isTrue();
-              });
-          },
-          //language=java
-          java(
-            """
-              package com.whatever;
+                spec -> {
+                    spec.allSources(s -> s.markers(new ParseExceptionResult(Tree.randomId(), "all", "test", "Parsing failed.", null)));
+                    spec.dataTable(LanguageCompositionPerFile.Row.class, table -> {
+                        assertThat(table).hasSize(1);
+                        assertThat(table.getFirst().getHasParseFailures()).isTrue();
+                    });
+                },
+                //language=java
+                java(
+                        """
+                                package com.whatever;
 
-              class A {
-                  void foo() {
-                  }
-              }
-              """
-          )
+                                class A {
+                                    void foo() {
+                                    }
+                                }
+                                """
+                )
         );
     }
 
     @Test
     void folderCounts() {
         rewriteRun(
-          spec -> {
-              spec.dataTable(LanguageCompositionPerFile.Row.class, table ->
-                  assertThat(table)
-                          .hasSize(3)
-                          .containsOnlyOnce(
-                    new LanguageCompositionPerFile.Row(separatorsToSystem("src/main/file.txt"), "Plain text", PlainText.class.getName(), 2, false),
-                    new LanguageCompositionPerFile.Row(separatorsToSystem("src/resources/file.txt"), "Plain text", PlainText.class.getName(), 3, false),
-                    new LanguageCompositionPerFile.Row(separatorsToSystem("file.txt"), "Plain text", PlainText.class.getName(), 4, false)
-                  ));
-              spec.dataTable(LanguageCompositionPerFolder.Row.class, table ->
-                  assertThat(table)
-                          .hasSize(3)
-                          .containsOnlyOnce(
-                    new LanguageCompositionPerFolder.Row(separatorsToSystem("src/main"), "Plain text", 1, 2),
-                    new LanguageCompositionPerFolder.Row(separatorsToSystem("src/resources"), "Plain text", 1, 3),
-                    new LanguageCompositionPerFolder.Row(separatorsToSystem(""), "Plain text", 1, 4)
-                  ));
-          },
-          dir("src",
-            dir("main", textFileWithLineCount(2)),
-            dir("resources", textFileWithLineCount(3))
-          ),
-          textFileWithLineCount(4)
+                spec -> {
+                    spec.dataTable(LanguageCompositionPerFile.Row.class, table ->
+                            assertThat(table)
+                                    .hasSize(3)
+                                    .containsOnlyOnce(
+                                            new LanguageCompositionPerFile.Row(separatorsToSystem("src/main/file.txt"), "Plain text", PlainText.class.getName(), 2, false),
+                                            new LanguageCompositionPerFile.Row(separatorsToSystem("src/resources/file.txt"), "Plain text", PlainText.class.getName(), 3, false),
+                                            new LanguageCompositionPerFile.Row(separatorsToSystem("file.txt"), "Plain text", PlainText.class.getName(), 4, false)
+                                    ));
+                    spec.dataTable(LanguageCompositionPerFolder.Row.class, table ->
+                            assertThat(table)
+                                    .hasSize(3)
+                                    .containsOnlyOnce(
+                                            new LanguageCompositionPerFolder.Row(separatorsToSystem("src/main"), "Plain text", 1, 2),
+                                            new LanguageCompositionPerFolder.Row(separatorsToSystem("src/resources"), "Plain text", 1, 3),
+                                            new LanguageCompositionPerFolder.Row(separatorsToSystem(""), "Plain text", 1, 4)
+                                    ));
+                },
+                dir("src",
+                        dir("main", textFileWithLineCount(2)),
+                        dir("resources", textFileWithLineCount(3))
+                ),
+                textFileWithLineCount(4)
         );
     }
 
@@ -294,8 +294,8 @@ class LanguageCompositionTest implements RewriteTest {
         // reported as Python rather than rolled up under "Error". See customer-requests#2326.
         SourceFile pythonThatFailsToPrint = new ThrowingPy();
         RecipeRun run = new LanguageComposition().run(
-          new InMemoryLargeSourceSet(List.of(pythonThatFailsToPrint)),
-          new InMemoryExecutionContext());
+                new InMemoryLargeSourceSet(List.of(pythonThatFailsToPrint)),
+                new InMemoryExecutionContext());
 
         var rows = run.getDataTableRows(LanguageCompositionPerFile.class);
         assertThat(rows).hasSize(1);
