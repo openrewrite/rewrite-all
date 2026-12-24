@@ -29,30 +29,30 @@ class FindDuplicateSourceFilesTest implements RewriteTest {
     @Test
     void findDuplicates() {
         rewriteRun(
-          spec -> spec.recipe(new FindDuplicateSourceFiles())
-            .dataTable(DuplicateSourceFiles.Row.class, rows ->
-              assertThat(rows).hasSize(1)),
-          text(
-            "hello=world",
-            "~~>hello=world",
-            spec -> spec.path("hello.properties")
-          ),
-          properties(
-            "hello=world",
-            "~~>hello=world",
-            spec -> spec.path("hello.properties")
-          )
+                spec -> spec.recipe(new FindDuplicateSourceFiles())
+                        .dataTable(DuplicateSourceFiles.Row.class, rows ->
+                                assertThat(rows).hasSize(1)),
+                text(
+                        "hello=world",
+                        "~~>hello=world",
+                        spec -> spec.path("hello.properties")
+                ),
+                properties(
+                        "hello=world",
+                        "~~>hello=world",
+                        spec -> spec.path("hello.properties")
+                )
         );
     }
 
     @Test
     void noDupes() {
         rewriteRun(
-          spec -> spec.recipe(new FindDuplicateSourceFiles()),
-          text(
-            "hello=world",
-            spec -> spec.path("hello.properties")
-          )
+                spec -> spec.recipe(new FindDuplicateSourceFiles()),
+                text(
+                        "hello=world",
+                        spec -> spec.path("hello.properties")
+                )
         );
     }
 }

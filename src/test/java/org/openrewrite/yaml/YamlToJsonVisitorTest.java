@@ -34,194 +34,194 @@ class YamlToJsonVisitorTest implements RewriteTest {
     @Test
     void convertsYamlToJson() {
         rewriteRun(
-          yamlToJson(
-            """
-              unit: "testing"
-              nested:
-                values: "string"
-                number: 1
-                objects:
-                  deep: true
-              arrays:
-                - key: "value"
-                  object:
-                    also: "works"
-                  array:
-                    - "nesting"
-                    - "can"
-                    - "be"
-                    - "done"
-                    - "!"
-                - "Text"
-              """,
-            """
-              {
-                "unit": "testing",
-                "nested": {
-                  "values": "string",
-                  "number": 1,
-                  "objects": {
-                    "deep": true
-                  }
-                },
-                "arrays": [
-                  {
-                    "key": "value",
-                    "object": {
-                      "also": "works"
-                    },
-                    "array": [
-                      "nesting",
-                      "can",
-                      "be",
-                      "done",
-                      "!"
-                    ]
-                  },
-                  "Text"
-                ]
-              }
-              """
-          )
+                yamlToJson(
+                        """
+                                unit: "testing"
+                                nested:
+                                  values: "string"
+                                  number: 1
+                                  objects:
+                                    deep: true
+                                arrays:
+                                  - key: "value"
+                                    object:
+                                      also: "works"
+                                    array:
+                                      - "nesting"
+                                      - "can"
+                                      - "be"
+                                      - "done"
+                                      - "!"
+                                  - "Text"
+                                """,
+                        """
+                                {
+                                  "unit": "testing",
+                                  "nested": {
+                                    "values": "string",
+                                    "number": 1,
+                                    "objects": {
+                                      "deep": true
+                                    }
+                                  },
+                                  "arrays": [
+                                    {
+                                      "key": "value",
+                                      "object": {
+                                        "also": "works"
+                                      },
+                                      "array": [
+                                        "nesting",
+                                        "can",
+                                        "be",
+                                        "done",
+                                        "!"
+                                      ]
+                                    },
+                                    "Text"
+                                  ]
+                                }
+                                """
+                )
         );
     }
 
     @Test
     void simpleObject() {
         rewriteRun(
-          yamlToJson(
-            """
-              values: "string"
-              number: 1
-              objects: null
-              """,
-            """
-              {
-                "values": "string",
-                "number": 1,
-                "objects": null
-              }
-              """
-          )
+                yamlToJson(
+                        """
+                                values: "string"
+                                number: 1
+                                objects: null
+                                """,
+                        """
+                                {
+                                  "values": "string",
+                                  "number": 1,
+                                  "objects": null
+                                }
+                                """
+                )
         );
     }
 
     @Test
     void nestedObject() {
         rewriteRun(
-          yamlToJson(
-            """
-              nested:
-                values: "string"
-                number: 1
-                objects:
-                  deep: true
-              """,
-            """
-              {
-                "nested": {
-                  "values": "string",
-                  "number": 1,
-                  "objects": {
-                    "deep": true
-                  }
-                }
-              }
-              """
-          )
+                yamlToJson(
+                        """
+                                nested:
+                                  values: "string"
+                                  number: 1
+                                  objects:
+                                    deep: true
+                                """,
+                        """
+                                {
+                                  "nested": {
+                                    "values": "string",
+                                    "number": 1,
+                                    "objects": {
+                                      "deep": true
+                                    }
+                                  }
+                                }
+                                """
+                )
         );
     }
 
     @Test
     void simpleArray() {
         rewriteRun(
-          yamlToJson(
-            """
-              array:
-                - "arrays"
-                - "can"
-                - "be"
-                - "done"
-                - "!"
-              """,
-            """
-              {
-                "array": [
-                  "arrays",
-                  "can",
-                  "be",
-                  "done",
-                  "!"
-                ]
-              }
-              """
-          )
+                yamlToJson(
+                        """
+                                array:
+                                  - "arrays"
+                                  - "can"
+                                  - "be"
+                                  - "done"
+                                  - "!"
+                                """,
+                        """
+                                {
+                                  "array": [
+                                    "arrays",
+                                    "can",
+                                    "be",
+                                    "done",
+                                    "!"
+                                  ]
+                                }
+                                """
+                )
         );
     }
 
     @Test
     void nestedArray() {
         rewriteRun(
-          yamlToJson(
-            """
-              nested:
-                array:
-                  - "nesting"
-                  - "can"
-                  - "be"
-                  - "done"
-                  - "!"
-              """,
-            """
-              {
-                "nested": {
-                  "array": [
-                    "nesting",
-                    "can",
-                    "be",
-                    "done",
-                    "!"
-                  ]
-                }
-              }
-              """
-          )
+                yamlToJson(
+                        """
+                                nested:
+                                  array:
+                                    - "nesting"
+                                    - "can"
+                                    - "be"
+                                    - "done"
+                                    - "!"
+                                """,
+                        """
+                                {
+                                  "nested": {
+                                    "array": [
+                                      "nesting",
+                                      "can",
+                                      "be",
+                                      "done",
+                                      "!"
+                                    ]
+                                  }
+                                }
+                                """
+                )
         );
     }
 
     @Test
     void deeplyNestedArray() {
         rewriteRun(
-          yamlToJson(
-            """
-              nested:
-                - array:
-                    - "nesting"
-                    - "can"
-                    - "be"
-                    - "done"
-                    - "!"
-                  key: "value"
-                - "other-item"
-              """,
-            """
-              {
-                "nested": [
-                  {
-                    "array": [
-                      "nesting",
-                      "can",
-                      "be",
-                      "done",
-                      "!"
-                    ],
-                    "key": "value"
-                  },
-                  "other-item"
-                ]
-              }
-              """
-          )
+                yamlToJson(
+                        """
+                                nested:
+                                  - array:
+                                      - "nesting"
+                                      - "can"
+                                      - "be"
+                                      - "done"
+                                      - "!"
+                                    key: "value"
+                                  - "other-item"
+                                """,
+                        """
+                                {
+                                  "nested": [
+                                    {
+                                      "array": [
+                                        "nesting",
+                                        "can",
+                                        "be",
+                                        "done",
+                                        "!"
+                                      ],
+                                      "key": "value"
+                                    },
+                                    "other-item"
+                                  ]
+                                }
+                                """
+                )
         );
     }
 }
